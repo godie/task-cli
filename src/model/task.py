@@ -3,18 +3,18 @@ from utils.date_time_utils import date_to_string, string_to_date
 
 class Task:
     
-    def __init__(self, description, status = 'todo', created_at=None):
+    def __init__(self, description, status = 'todo', created_at=None, updated_at=None):
+        now = datetime.datetime.now()
         self._description = description
         self._status = status
         self._updated_at = ''
         self._id = None
-        if created_at is None:
-            now = datetime.datetime.now()
-            self._created_at = date_to_string(now)
-        else:
-            self._created_at = created_at
+        self._created_at = created_at or date_to_string(now)
+        self._updated_at = updated_at or self._created_at
     
-
+    def touch(self):
+        self._updated_at = date_to_string(datetime.datetime.now())
+    
     @property
     def id(self):
         return self._id

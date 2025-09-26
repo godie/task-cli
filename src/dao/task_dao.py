@@ -23,6 +23,12 @@ class TaskDao:
         self.tasks['tasks'].append(task)
         self.update_json_file()
     
+    def find_task_by_id(self, id):
+        for task in self.tasks['tasks']:
+            if task.id == id:
+                return task
+        return None
+        
     def get_last_id(self):
         tasks = self.tasks['tasks']
         if not tasks:
@@ -33,7 +39,6 @@ class TaskDao:
         with open(self.FILE, 'w') as file:
             json.dump({'tasks': [t.to_dict() for t in self.tasks['tasks']]}, file)
 
-
     def get_all_tasks(self):
-        return [Task.from_dict(t) for t in self.tasks['tasks']]
+        return self.tasks['tasks']
 

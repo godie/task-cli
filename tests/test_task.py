@@ -9,7 +9,7 @@ class TestTask(unittest.TestCase):
         self.assertEqual(task.description, "Comprar leche")
         self.assertEqual(task.status, "todo")
         self.assertIsNotNone(task.created_at)
-        self.assertEqual(task.updated_at, "")
+        self.assertIsNotNone(task.updated_at)
         self.assertIsNone(task.id)
 
     def test_task_setters(self):

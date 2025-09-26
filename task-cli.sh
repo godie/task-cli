@@ -9,7 +9,7 @@ command=$1
 shift
 
 valid=false
-for cmd in add update delete del mark-in-progress list help; do
+for cmd in add update delete del mark-in-progress mark-done list help; do
     if [ "$cmd" = "$command" ]; then
         valid=true
         break
@@ -23,7 +23,7 @@ if [ "$valid" = true ]; then
             ;;
         update)
             echo "Update Task"
-            # python3 src/main.py update "$@"
+            python3 src/main.py update "$@"
             ;;
         delete | del)
             echo "Delete Task"
@@ -31,11 +31,15 @@ if [ "$valid" = true ]; then
             ;;
         mark-in-progress)
             echo "Mark-in-progress Task"
-            # python3 src/main.py mark-in-progress "$@"
+            python3 src/main.py mark-in-progress "$@"
+            ;;
+        mark-done)
+            echo "Mark-Done Task"
+            python3 src/main.py mark-done "$@"
             ;;
         list)
             echo "Lists Tasks"
-            python3 src/main.py list
+            python3 src/main.py list "$@"
             ;;
         help)
             echo "Help task-cli"
